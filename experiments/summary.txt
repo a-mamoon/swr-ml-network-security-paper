@@ -1,0 +1,22 @@
+Random Forest scenario A: P=0.9991+-0.0001, R=0.9989+-0.0000, F1=0.9990+-0.0001, FPR=0.0031+-0.0004
+Random Forest scenario B: P=0.5590+-0.3921, R=0.1855+-0.2557, F1=0.2459+-0.2862, FPR=0.0025+-0.0008
+XGBoost scenario A: P=0.9995+-0.0001, R=0.9997+-0.0001, F1=0.9996+-0.0000, FPR=0.0017+-0.0002
+XGBoost scenario B: P=0.7083+-0.3974, R=0.3010+-0.3256, F1=0.3721+-0.3443, FPR=0.0014+-0.0004
+MLP scenario A: P=0.9949+-0.0008, R=0.9966+-0.0005, F1=0.9958+-0.0004, FPR=0.0171+-0.0028
+MLP scenario B: P=0.3167+-0.3797, R=0.0976+-0.1296, F1=0.1415+-0.1763, FPR=0.0154+-0.0051
+
+Random Forest: F1 drops from 0.9990 (A) to 0.2459 (B), a drop of 0.7531
+XGBoost: F1 drops from 0.9996 (A) to 0.3721 (B), a drop of 0.6275
+MLP: F1 drops from 0.9958 (A) to 0.1415 (B), a drop of 0.8543
+
+Ranking by F1 in scenario A: XGBoost (0.9996) > Random Forest (0.9990) > MLP (0.9958)
+Ranking by F1 in scenario B: XGBoost (0.3721) > Random Forest (0.2459) > MLP (0.1415)
+
+Recall per held-out family (mean over seeds):
+model       RandomForest  XGBoost     MLP
+family                                   
+Botnet            0.0007   0.0000  0.0005
+BruteForce        0.0027   0.0564  0.0070
+DoS/DDoS          0.2043   0.1538  0.2282
+PortScan          0.0794   0.4146  0.2464
+WebAttack         0.6402   0.8801  0.0061
